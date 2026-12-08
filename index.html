@@ -596,29 +596,45 @@ Z3USR-FREE-2026-9A8F-7B2C
 🎲 Новый ключ
 
 ⬇ Скачать EXE (Windows 10/11)
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button class="btn-copy" style="flex: 1; padding: 12px;" onclick="regenerateKey()">🎲 Новый ключ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Скрипт управления интерфейсом, часами и генератором крипто-ключей (функции toggleWebIsland, updateClock, randomHex, sha256Hex, regenerateKey, selectKeyRole, openDownloadModal, closeDownloadModal, copyGeneratedKey)
+    </script>
+</body>
+</html>
 
 
 
-let currentRole = 'User';
-function toggleWebIsland() {
-document.getElementById('webIsland').classList.toggle('open');
-}
-function updateClock() {
-const now = new Date();
-const hh = String(now.getHours()).padStart(2, '0');
-const mm = String(now.getMinutes()).padStart(2, '0');
-document.getElementById('islandClock').textContent = ${hh}:${mm};
-}
-setInterval(updateClock, 10000);
-updateClock();
-function randomHex(len) {
-const chars = 'ABCDEF0123456789';
-let res = '';
-for (let i = 0; i < len; i++) {
-res += chars[Math.floor(Math.random() * chars.length)];
-}
-return res;
-}
+    <script>
+        let currentRole = 'User';
+
+        function toggleWebIsland() {
+            document.getElementById('webIsland').classList.toggle('open');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('islandClock').textContent = `${hh}:${mm}`;
+        }
+        setInterval(updateClock, 10000);
+        updateClock();
+
+        function randomHex(len) {
+            const chars = 'ABCDEF0123456789';
+            let res = '';
+            for (let i = 0; i < len; i++) {
+                res += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return res;
+        }
+
         async function sha256Hex(text) {
             const data = new TextEncoder().encode(text);
             const hashBuf = await crypto.subtle.digest('SHA-256', data);
@@ -637,22 +653,29 @@ return res;
             document.getElementById('generatedKeyText').textContent = code;
             document.getElementById('copyKeyBtn').textContent = '📋 Копировать';
         }
-function selectKeyRole(role) {
-currentRole = role;
-document.getElementById('tabUser').classList.toggle('active', role === 'User');
-document.getElementById('tabTeacher').classList.toggle('active', role === 'Teacher');
-regenerateKey();
-}
-function openDownloadModal(role) {
-selectKeyRole(role);
-document.getElementById('downloadModal').classList.add('active');
-}
-function closeDownloadModal() {
-document.getElementById('downloadModal').classList.remove('active');
-}
-function copyGeneratedKey() {
-const text = document.getElementById('generatedKeyText').textContent;
-navigator.clipboard.writeText(text).then(() => {
-document.getElementById('copyKeyBtn').textContent = '✅ Скопировано!';
-});
-}
+
+        function selectKeyRole(role) {
+            currentRole = role;
+            document.getElementById('tabUser').classList.toggle('active', role === 'User');
+            document.getElementById('tabTeacher').classList.toggle('active', role === 'Teacher');
+            regenerateKey();
+        }
+
+        function openDownloadModal(role) {
+            selectKeyRole(role);
+            document.getElementById('downloadModal').classList.add('active');
+        }
+
+        function closeDownloadModal() {
+            document.getElementById('downloadModal').classList.remove('active');
+        }
+
+        function copyGeneratedKey() {
+            const text = document.getElementById('generatedKeyText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                document.getElementById('copyKeyBtn').textContent = '✅ Скопировано!';
+            });
+        }
+    </script>
+</body>
+</html>
