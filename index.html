@@ -7,8 +7,8 @@
     <meta name="description" content="Официальный сайт Z3VyrqoX PC Optimizer. Бесплатная оптимизация Windows 10/11, настройка прерываний MSI, сканер UEFI BIOS, Dynamic Island и чиби-помощник Чара.">
     <meta name="keywords" content="Z3VyrqoX, Z3VyrqoX PC Optimizer, оптимизация Windows, ускорение ПК, BIOS советник, учительский ключ Z3VyrqoX">
     <meta name="robots" content="index, follow">
-<meta name="yandex-verification" content="3f82dfa19d801ef9" />
-<meta name="google-site-verification" content="KhCjW9dqEUCGBp2-eBQscOhEfkEh4bX320afZPZggGs" />
+    <meta name="yandex-verification" content="3f82dfa19d801ef9" />
+    <meta name="google-site-verification" content="KhCjW9dqEUCGBp2-eBQscOhEfkEh4bX320afZPZggGs" />
     <style>
         :root {
             --bg-main: #09090B;
@@ -325,6 +325,7 @@
             color: var(--text-sub);
             font-size: 13.5px;
         }
+
         /* ПРОФИЛИ РАБОТЫ */
         .profile-tag {
             display: inline-block;
@@ -431,6 +432,7 @@
             cursor: pointer;
             font-weight: 700;
             white-space: nowrap;
+            transition: all 0.2s;
         }
 
         .btn-copy:hover {
@@ -576,41 +578,45 @@
             <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 12px;">
                 Пароль для распаковки установщика: <strong style="color: var(--neon-green); font-family: Consolas;">Z3VyrqoX2026</strong>
             </p>
-            <div style="display: flex; gap: 10px; margin-top: 14px;">
-                <a href="Z3VyrqoX_Setup.exe" download="Z3VyrqoX_Setup.exe" class="btn-primary" style="text-decoration: none; text-align: center; flex: 1;">
-                    ⬇ Скачать Z3VyrqoX_Setup.exe
-                </a>
-                <a href="Z3VyrqoX_Cert.cer" download="Z3VyrqoX_Cert.cer" class="btn-copy" style="text-decoration: none; display: flex; align-items: center;">
-                    🛡 Сертификат
-                </a>
+            
+            <p style="font-size: 14px; margin-bottom: 10px; color: var(--text-sub);">Выберите тип бесплатного ключа активации и скопируйте его перед запуском:</p>
+            
+            <!-- Вкладки выбора роли -->
+            <div class="role-tabs">
+                <button class="role-tab active" id="tabUser" onclick="selectKeyRole('User')">
+                    <strong>👤 Пользовательский</strong><br>
+                    <span style="font-size: 11px; color: var(--text-sub);">Бесплатно • Для дома и игр</span>
+                </button>
+                <button class="role-tab" id="tabTeacher" onclick="selectKeyRole('Teacher')">
+                    <strong>🎓 Учительский</strong><br>
+                    <span style="font-size: 11px; color: var(--text-sub);">Бесплатно • Для школ и ВУЗов</span>
+                </button>
             </div>
-Выберите тип бесплатного ключа активации и скопируйте его перед запуском:
-👤 Пользовательский
-Бесплатно • Для дома и игр
-
-
-🎓 Учительский
-Бесплатно • Для школ и ВУЗов
-
-Z3USR-FREE-2026-9A8F-7B2C
-📋 Копировать
-🎲 Новый ключ
-
-⬇ Скачать EXE (Windows 10/11)
+            
+            <!-- Поле с ключом -->
+            <div class="key-box">
+                <div class="key-code" id="generatedKeyText">Генерация...</div>
+                <button class="btn-copy" id="copyKeyBtn" onclick="copyGeneratedKey()">📋 Копировать</button>
+            </div>
+            
+            <!-- Кнопки действий -->
             <div style="display: flex; gap: 10px; margin-top: 16px;">
                 <button class="btn-copy" style="flex: 1; padding: 12px;" onclick="regenerateKey()">🎲 Новый ключ</button>
+                <a href="Z3VyrqoX_Setup.exe" download="Z3VyrqoX_Setup.exe" class="btn-primary" style="text-decoration: none; text-align: center; flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 14px;">
+                    ⬇ Скачать EXE
+                </a>
+            </div>
+            
+            <!-- Ссылка на сертификат -->
+            <div style="margin-top: 16px; text-align: center;">
+                <a href="Z3VyrqoX_Cert.cer" download="Z3VyrqoX_Cert.cer" class="btn-copy" style="display: inline-block; font-size: 12px; text-decoration: none;">
+                    🛡 Скачать сертификат (Z3VyrqoX_Cert.cer)
+                </a>
             </div>
         </div>
     </div>
 
-    <script>
-        // Скрипт управления интерфейсом, часами и генератором крипто-ключей (функции toggleWebIsland, updateClock, randomHex, sha256Hex, regenerateKey, selectKeyRole, openDownloadModal, closeDownloadModal, copyGeneratedKey)
-    </script>
-</body>
-</html>
-
-
-
+    <!-- ЕДИНЫЙ И ПРАВИЛЬНЫЙ СКРИПТ -->
     <script>
         let currentRole = 'User';
 
@@ -651,6 +657,7 @@ Z3USR-FREE-2026-9A8F-7B2C
             const fullHash = await sha256Hex(`${roleCode}-${nonce}-Z3VYRQOX_WEB_FREE_EDITION_2026`);
             const sig = fullHash.substring(0, 8);
             const code = `Z3WEB-${roleCode}-${nonce}-${sig}`;
+            
             document.getElementById('generatedKeyText').textContent = code;
             document.getElementById('copyKeyBtn').textContent = '📋 Копировать';
         }
