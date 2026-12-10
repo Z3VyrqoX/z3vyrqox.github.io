@@ -11,35 +11,72 @@
     <meta name="google-site-verification" content="KhCjW9dqEUCGBp2-eBQscOhEfkEh4bX320afZPZggGs" />
     <style>
         :root {
-            --bg-main: #09090B;
-            --bg-card: #111115;
-            --bg-sub: #17171D;
-            --border-card: #272732;
+            --bg-main: #07070A;
+            --bg-card: #0F0F17;
+            --bg-sub: #16161F;
+            --border-card: #2B1E46;
+            --border-soft: #221A38;
             --text-main: #FFFFFF;
-            --text-sub: #A1A1B2;
+            --text-sub: #A8A8BC;
             --neon-purple: #8B5CF6;
+            --neon-purple-bright: #A78BFA;
+            --neon-magenta: #C084FC;
+            --neon-violet: #7C3AED;
             --neon-green: #00E676;
             --neon-cyan: #38BDF8;
+            --glow-lg: rgba(139, 92, 246, 0.55);
+            --glow-md: rgba(139, 92, 246, 0.32);
+            --glow-sm: rgba(139, 92, 246, 0.16);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
-            background-image:
-                radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.14), transparent 36%),
-                radial-gradient(circle at 82% 28%, rgba(0, 230, 118, 0.09), transparent 38%);
+            min-height: 100vh;
         }
 
-        /* ИНТЕРАКТИВНЫЙ ОСТРОВОК В ШАПКЕ САЙТА */
+        /* Aurora-фон — медленно плывущие фиолетовые пятна */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(139, 92, 246, 0.34), transparent 45%),
+                radial-gradient(ellipse at 82% 30%, rgba(192, 132, 252, 0.20), transparent 48%),
+                radial-gradient(ellipse at 50% 92%, rgba(124, 58, 237, 0.18), transparent 52%);
+            animation: aurora 26s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        /* Тонкая фиолетовая сетка на фоне */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at 50% 25%, black 0%, transparent 78%);
+            -webkit-mask-image: radial-gradient(circle at 50% 25%, black 0%, transparent 78%);
+            pointer-events: none;
+        }
+
+        @keyframes aurora {
+            0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50%  { transform: translate(-2%, 1.5%) scale(1.07) rotate(1.5deg); }
+            100% { transform: translate(1.5%, -1%) scale(1.02) rotate(-1.5deg); }
+        }
+
+        /* ===== ПЛАВАЮЩИЙ DYNAMIC ISLAND ===== */
         .top-island-wrap {
             position: sticky;
             top: 12px;
@@ -50,30 +87,51 @@
         }
 
         .dynamic-island {
-            background: rgba(9, 9, 11, 0.88);
-            backdrop-filter: blur(14px);
+            position: relative;
+            background: rgba(7, 7, 10, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1.5px solid var(--neon-purple);
-            box-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
-            border-radius: 24px;
-            padding: 8px 18px;
+            border-radius: 26px;
+            padding: 9px 20px;
             min-width: 360px;
-            max-width: 760px;
+            max-width: 780px;
             width: 100%;
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
+            box-shadow:
+                0 0 26px var(--glow-md),
+                inset 0 0 22px rgba(139, 92, 246, 0.10);
+            animation: islandPulse 3.8s ease-in-out infinite;
         }
 
         .dynamic-island:hover {
-            box-shadow: 0 0 32px rgba(139, 92, 246, 0.7);
-            transform: translateY(-1px);
+            box-shadow:
+                0 0 44px var(--glow-lg),
+                0 0 90px rgba(139, 92, 246, 0.30),
+                inset 0 0 28px rgba(139, 92, 246, 0.18);
+            transform: translateY(-2px);
+            animation-play-state: paused;
+        }
+
+        @keyframes islandPulse {
+            0%, 100% { box-shadow: 0 0 24px var(--glow-sm), inset 0 0 18px rgba(139, 92, 246, 0.10); }
+            50%      { box-shadow: 0 0 38px var(--glow-lg), inset 0 0 26px rgba(139, 92, 246, 0.20); }
         }
 
         .island-top-line {
-            width: 110px;
+            width: 120px;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-green), transparent);
-            margin: -4px auto 6px auto;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-magenta), var(--neon-green), transparent);
+            background-size: 200% 100%;
+            margin: -3px auto 7px auto;
             border-radius: 2px;
+            animation: lineShift 4s linear infinite;
+        }
+
+        @keyframes lineShift {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
         }
 
         .island-header {
@@ -96,30 +154,31 @@
             height: 9px;
             border-radius: 50%;
             background: var(--neon-green);
-            box-shadow: 0 0 10px var(--neon-green);
+            box-shadow: 0 0 12px var(--neon-green);
             animation: pulse 1.8s infinite;
         }
 
         @keyframes pulse {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 0.65; }
+            50%      { transform: scale(1.35); opacity: 0.6; }
         }
 
         .island-nav {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .island-nav a {
             color: var(--text-sub);
             text-decoration: none;
             font-size: 12.5px;
-            transition: color 0.2s;
+            transition: color 0.2s, text-shadow 0.2s;
         }
 
         .island-nav a:hover {
-            color: var(--text-main);
+            color: var(--neon-purple-bright);
+            text-shadow: 0 0 10px var(--glow-lg);
         }
 
         .island-expanded {
@@ -130,22 +189,29 @@
             font-size: 12.5px;
             color: var(--text-sub);
             text-align: center;
+            line-height: 1.55;
         }
 
         .dynamic-island.open .island-expanded {
             display: block;
+            animation: fadeIn 0.3s ease;
         }
 
-        /* КОНТЕЙНЕР И HERO */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== КОНТЕЙНЕР И HERO ===== */
         .container {
-            max-width: 1160px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
         .hero {
             text-align: center;
-            padding: 68px 0 54px 0;
+            padding: 78px 0 64px 0;
         }
 
         .badge-free {
@@ -155,33 +221,48 @@
             background: var(--bg-sub);
             border: 1px solid var(--neon-green);
             color: var(--neon-green);
-            padding: 6px 16px;
+            padding: 7px 18px;
             border-radius: 999px;
             font-size: 12.5px;
             font-weight: 700;
-            margin-bottom: 22px;
-            box-shadow: 0 0 18px rgba(0, 230, 118, 0.2);
+            margin-bottom: 26px;
+            box-shadow: 0 0 22px rgba(0, 230, 118, 0.22);
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(0, 230, 118, 0.16); }
+            50%      { box-shadow: 0 0 30px rgba(0, 230, 118, 0.36); }
         }
 
         .hero h1 {
-            font-size: clamp(34px, 5vw, 58px);
+            font-size: clamp(34px, 5vw, 62px);
             font-weight: 900;
-            letter-spacing: -0.02em;
-            line-height: 1.12;
-            margin-bottom: 18px;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin-bottom: 22px;
         }
 
         .hero h1 span {
-            background: linear-gradient(90deg, #FFFFFF 15%, #A78BFA 60%, #00E676 100%);
+            background: linear-gradient(90deg, #FFFFFF 10%, #A78BFA 45%, #C084FC 70%, #00E676 100%);
+            background-size: 220% 100%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: heroShift 8s ease-in-out infinite;
+        }
+
+        @keyframes heroShift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
         }
 
         .hero p {
-            max-width: 700px;
-            margin: 0 auto 32px auto;
+            max-width: 760px;
+            margin: 0 auto 34px auto;
             color: var(--text-sub);
             font-size: 16.5px;
+            line-height: 1.75;
         }
 
         .hero-actions {
@@ -189,48 +270,64 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 14px;
-            margin-bottom: 44px;
+            margin-bottom: 54px;
         }
 
         .btn-primary {
+            position: relative;
             background: var(--text-main);
             color: #09090B;
             border: 2px solid var(--text-main);
-            padding: 14px 28px;
+            padding: 15px 30px;
             border-radius: 12px;
             font-size: 15px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
+            transition: all 0.25s;
+            box-shadow: 0 0 28px var(--glow-lg);
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
         }
+
+        .btn-primary::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.7s;
+        }
+
+        .btn-primary:hover::after { transform: translateX(100%); }
 
         .btn-primary:hover {
             background: var(--neon-purple);
             color: #FFFFFF;
             border-color: var(--neon-purple);
             transform: translateY(-2px);
+            box-shadow: 0 0 42px var(--glow-lg), 0 0 80px rgba(139, 92, 246, 0.32);
         }
 
         .btn-teacher {
             background: var(--bg-sub);
             color: var(--text-main);
             border: 1.5px solid var(--neon-cyan);
-            padding: 14px 24px;
+            padding: 15px 26px;
             border-radius: 12px;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.25s;
         }
 
         .btn-teacher:hover {
             background: rgba(56, 189, 248, 0.14);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 26px rgba(56, 189, 248, 0.42);
             transform: translateY(-2px);
         }
 
-        /* МЕТРИКИ БЫЛО / СТАЛО */
+        /* ===== МЕТРИКИ ===== */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -241,129 +338,214 @@
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             border-radius: 16px;
-            padding: 20px;
+            padding: 24px 20px;
             text-align: center;
-            transition: border-color 0.25s, transform 0.25s;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(139, 92, 246, 0.10) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
         }
 
         .metric-card:hover {
             border-color: var(--neon-purple);
-            transform: translateY(-3px);
+            transform: translateY(-4px);
+            box-shadow: 0 0 28px var(--glow-md);
         }
+
+        .metric-card:hover::before { opacity: 1; }
 
         .metric-val {
             font-family: 'Consolas', monospace;
-            font-size: 28px;
+            font-size: 30px;
             font-weight: 800;
             color: var(--neon-green);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 20px rgba(0, 230, 118, 0.42);
+            position: relative;
         }
 
         .metric-label {
             font-size: 13px;
             color: var(--text-sub);
+            position: relative;
         }
 
-        /* СЕКЦИИ И КАРТОЧКИ */
-        section {
-            padding: 56px 0;
-        }
+        /* ===== СЕКЦИИ И КАРТОЧКИ ===== */
+        section { padding: 64px 0; }
 
         .section-title {
             text-align: center;
-            font-size: 30px;
+            font-size: 32px;
             font-weight: 800;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 3px;
+            margin: 14px auto 0 auto;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-magenta));
+            border-radius: 3px;
+            box-shadow: 0 0 14px var(--glow-lg);
         }
 
         .section-sub {
             text-align: center;
             color: var(--text-sub);
             font-size: 14.5px;
-            margin-bottom: 36px;
+            margin-bottom: 42px;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .cards-4 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 18px;
         }
 
         .feature-card {
             background: var(--bg-card);
             border: 1px solid var(--border-card);
-            border-radius: 16px;
-            padding: 24px;
-            transition: all 0.25s;
+            border-radius: 18px;
+            padding: 26px 24px;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
         }
 
         .feature-card:hover {
             border-color: var(--neon-purple);
-            box-shadow: 0 8px 28px rgba(139, 92, 246, 0.16);
-            transform: translateY(-3px);
+            box-shadow: 0 10px 34px rgba(139, 92, 246, 0.22);
+            transform: translateY(-4px);
         }
 
+        .feature-card:hover::before { opacity: 1; }
+
         .feature-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
             background: var(--bg-sub);
             border: 1px solid var(--neon-purple);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            margin-bottom: 14px;
+            font-size: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 18px var(--glow-md);
         }
 
         .feature-card h3 {
-            font-size: 17px;
-            margin-bottom: 8px;
+            font-size: 17.5px;
+            margin-bottom: 10px;
         }
 
         .feature-card p {
             color: var(--text-sub);
             font-size: 13.5px;
+            line-height: 1.68;
         }
 
-        /* ПРОФИЛИ РАБОТЫ */
         .profile-tag {
             display: inline-block;
             font-size: 11px;
             font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
+            padding: 4px 11px;
+            border-radius: 7px;
+            margin-bottom: 12px;
             background: var(--bg-sub);
             border: 1px solid var(--border-card);
+            letter-spacing: 0.03em;
         }
 
-        /* МОДАЛЬНОЕ ОКНО СКАЧИВАНИЯ И ГЕНЕРАТОРА КЛЮЧЕЙ */
+        /* ===== СЕКЦИЯ ДЛЯ ШКОЛЬНЫХ ФИЛЬТРОВ ===== */
+        .filter-help {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-left: 3px solid var(--neon-cyan);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-top: 8px;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.10);
+        }
+
+        .filter-help h3 {
+            color: var(--neon-cyan);
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .filter-help ol {
+            margin: 0 0 0 20px;
+            color: var(--text-sub);
+            font-size: 13.5px;
+        }
+
+        .filter-help li { margin-bottom: 8px; }
+        .filter-help strong { color: var(--text-main); }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ===== */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(5, 5, 8, 0.86);
-            backdrop-filter: blur(8px);
+            background: rgba(3, 3, 6, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             z-index: 999;
             align-items: center;
             justify-content: center;
             padding: 16px;
+            animation: modalFade 0.25s ease;
         }
 
-        .modal-backdrop.active {
-            display: flex;
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to   { opacity: 1; }
         }
+
+        .modal-backdrop.active { display: flex; }
 
         .modal-box {
             background: var(--bg-card);
             border: 1.5px solid var(--neon-purple);
-            box-shadow: 0 0 36px rgba(139, 92, 246, 0.45);
-            border-radius: 20px;
-            max-width: 540px;
+            box-shadow:
+                0 0 44px var(--glow-lg),
+                0 0 90px rgba(139, 92, 246, 0.28);
+            border-radius: 22px;
+            max-width: 560px;
             width: 100%;
-            padding: 28px;
+            padding: 30px;
             position: relative;
+            animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .modal-close {
@@ -373,11 +555,18 @@
             background: var(--bg-sub);
             border: 1px solid var(--border-card);
             color: var(--text-main);
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             cursor: pointer;
             font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            border-color: var(--neon-purple);
+            color: var(--neon-purple-bright);
+            box-shadow: 0 0 14px var(--glow-md);
         }
 
         .role-tabs {
@@ -391,28 +580,31 @@
             background: var(--bg-sub);
             border: 1.5px solid var(--border-card);
             color: var(--text-main);
-            padding: 12px;
+            padding: 13px;
             border-radius: 12px;
             cursor: pointer;
             text-align: left;
-            transition: all 0.2s;
+            transition: all 0.22s;
         }
+
+        .role-tab:hover { border-color: var(--neon-purple-bright); }
 
         .role-tab.active {
             border-color: var(--neon-green);
-            box-shadow: 0 0 16px rgba(0, 230, 118, 0.25);
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.32);
         }
 
         .key-box {
-            background: #08080A;
+            background: #06060A;
             border: 1px dashed var(--neon-purple);
             border-radius: 12px;
-            padding: 14px;
-            margin: 14px 0;
+            padding: 16px;
+            margin: 16px 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            box-shadow: inset 0 0 22px rgba(139, 92, 246, 0.10);
         }
 
         .key-code {
@@ -421,13 +613,14 @@
             font-weight: 700;
             color: var(--neon-green);
             word-break: break-all;
+            text-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
         }
 
         .btn-copy {
             background: var(--bg-sub);
             color: var(--text-main);
             border: 1px solid var(--border-card);
-            padding: 8px 14px;
+            padding: 9px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
@@ -438,21 +631,61 @@
         .btn-copy:hover {
             border-color: var(--neon-green);
             color: var(--neon-green);
+            box-shadow: 0 0 14px rgba(0, 230, 118, 0.26);
+        }
+
+        .pw-line {
+            color: var(--text-sub);
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pw-hidden {
+            font-family: 'Consolas', monospace;
+            letter-spacing: 2px;
+            color: var(--neon-purple-bright);
         }
 
         footer {
             border-top: 1px solid var(--border-card);
-            padding: 28px 0;
+            padding: 32px 0;
             text-align: center;
             color: var(--text-sub);
             font-size: 13px;
-            margin-top: 40px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+            box-shadow: 0 0 12px var(--glow-lg);
+        }
+
+        @media (max-width: 640px) {
+            .dynamic-island { min-width: 0; padding: 8px 14px; border-radius: 22px; }
+            .island-nav { display: none; }
+            .hero { padding: 52px 0 42px 0; }
+            .hero p { font-size: 15px; }
+            section { padding: 48px 0; }
+            .section-title { font-size: 26px; }
+            .modal-box { padding: 22px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ПЛАВАЮЩИЙ DYNAMIC ISLAND В ШАПКЕ САЙТА -->
+    <!-- ===== ПЛАВАЮЩИЙ DYNAMIC ISLAND ===== -->
     <div class="top-island-wrap">
         <div class="dynamic-island" id="webIsland" onclick="toggleWebIsland()">
             <div class="island-top-line"></div>
@@ -460,7 +693,7 @@
                 <div class="island-brand">
                     <span class="pulse-dot"></span>
                     <span>Z3VyrqoX</span>
-                    <span style="color: var(--neon-purple); font-size: 11px;">• LIVE</span>
+                    <span style="color: var(--neon-magenta); font-size: 11px;">• LIVE</span>
                 </div>
                 <div class="island-nav" onclick="event.stopPropagation()">
                     <a href="#departments">4 Отдела</a>
@@ -470,19 +703,21 @@
                 <div style="font-family: Consolas, monospace; font-size: 12px; color: var(--neon-green);" id="islandClock">22:30</div>
             </div>
             <div class="island-expanded">
-                ✨ Это интерактивное превью плавающего Островка Z3VyrqoX! Нажмите «Скачать», чтобы получить бесплатный ключ для ПК или школы.
+                ✨ Это живое превью плавающего Островка Z3VyrqoX. Нажмите «Скачать» — и получите бесплатный ключ для дома или школы.
             </div>
         </div>
     </div>
 
-    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <!-- ===== HERO ===== -->
     <div class="container">
         <section class="hero">
             <div class="badge-free">● Полностью бесплатно • Пользовательский и Учительский доступ</div>
-            <h1>Максимальный FPS, чистая система и <span>умный BIOS-советник</span></h1>
+            <h1>Максимальный FPS, идеальная чистота и <span>умный BIOS-советник</span></h1>
             <p>
-                Z3VyrqoX PC Optimizer объединяет низкоуровневую настройку прерываний MSI, очистку Standby List,
-                сканер UEFI BIOS, плавающий Dynamic Island и чиби-помощника Чару в одном лёгком приложении.
+                Z3VyrqoX PC Optimizer — это сплав низкоуровневой инженерии и эстетики. Мы объединили настройку
+                прерываний MSI, интеллектуальную очистку Standby List, сканер UEFI BIOS, плавающий Dynamic Island
+                и милого чиби-помощника Чару в одном лёгком приложении, которое не съедает ни одного лишнего
+                процента CPU даже в самые жаркие игровые сессии.
             </p>
             <div class="hero-actions">
                 <button class="btn-primary" onclick="openDownloadModal('User')">⬇ Скачать Z3VyrqoX + Получить ключ</button>
@@ -509,59 +744,103 @@
             </div>
         </section>
 
-        <!-- 4 ОТДЕЛА ПРОГРАММЫ -->
+        <!-- ===== 4 ОТДЕЛА ===== -->
         <section id="departments">
             <h2 class="section-title">4 специализированных отдела</h2>
-            <p class="section-sub">Всё управление компьютером структурировано по задачам — от железа до защиты</p>
+            <p class="section-sub">Управление компьютером структурировано по задачам — от диагностики железа до защиты данных и эстетики рабочего стола</p>
             <div class="cards-4">
                 <div class="feature-card">
                     <div class="feature-icon">📊</div>
                     <h3>1. Мониторинг и BIOS</h3>
-                    <p>Живые датчики CPU/GPU/RAM, график задержки DPC, HTML-паспорт железа и сканер настроек UEFI BIOS (XMP, ReBAR, SVM).</p>
+                    <p>
+                        Живые датчики CPU/GPU/RAM с обновлением в реальном времени, график задержки DPC,
+                        HTML-паспорт железа с полной сводкой и сканер UEFI BIOS, который подскажет, включены ли
+                        XMP, ReBAR, SVM и другие критичные для производительности опции.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
                     <h3>2. Оптимизация и Твики</h3>
-                    <p>Привязка прерываний MSI к физическим ядрам CPU, отключение VBS и телеметрии ИИ, разгон BlueStacks 4 и Input 1:1.</p>
+                    <p>
+                        Привязка прерываний MSI к физическим ядрам CPU, отключение VBS и телеметрии ИИ,
+                        тонкая настройка BlueStacks 4, линейный ввод мыши 1:1 (MarkC Fix) и интеллектуальный
+                        менеджер ОЗУ уровня ISLC Pro.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧹</div>
                     <h3>3. Обслуживание и Диски</h3>
-                    <p>Умная очистка кэша и шейдеров, поиск дубликатов с защитой оригинала, проверка S.M.A.R.T. и тест скорости SSD.</p>
+                    <p>
+                        Безопасная очистка кэша браузеров и шейдеров DirectX, поиск дубликатов с защитой
+                        оригиналов, чтение S.M.A.R.T.-статуса накопителей, тест скорости SSD и умный
+                        помощник по уходу за свободным пространством.
+                    </p>
                 </div>
                 <div class="feature-card" id="companion">
                     <div class="feature-icon">🛡</div>
                     <h3>4. Защита, Островок и Чара</h3>
-                    <p>Чёрно-белый Dynamic Island с эквалайзером, милый чиби-компаньон Чара, антивирус Z3 Shield и проверка под FACEIT.</p>
+                    <p>
+                        Стильный чёрно-белый Dynamic Island с живым эквалайзером, милый чиби-компаньон Чара
+                        с характером, антивирус Z3 Shield и автоматическая проверка системы под требования
+                        античитов (включая FACEIT).
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- 4 ПРОФИЛЯ РАБОТЫ -->
+        <!-- ===== 4 ПРОФИЛЯ ===== -->
         <section id="profiles">
             <h2 class="section-title">Адаптация под любой компьютер</h2>
-            <p class="section-sub">Выберите готовый профиль при первом запуске</p>
+            <p class="section-sub">Выберите готовый профиль при первом запуске — приложение само подстроит глубину твиков под ваши задачи</p>
             <div class="cards-4">
                 <div class="feature-card">
-                    <span class="profile-tag" style="color: var(--neon-purple);">GAMER • MAX FPS</span>
+                    <span class="profile-tag" style="color: var(--neon-purple-bright);">GAMER • MAX FPS</span>
                     <h3>Игровой (GP)</h3>
-                    <p>Полный арсенал твиков, MSI Mode, таймер 0.5 мс и авто-ISLC для устранения микрофризов.</p>
+                    <p>
+                        Полный арсенал твиков: MSI Mode, таймер 0.5 мс, авто-ISLC для устранения микрофризов,
+                        приоритет GPU для игр и чистка Standby List перед запуском тяжёлых приложений.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <span class="profile-tag" style="color: var(--neon-cyan);">EDUCATION • FREE</span>
                     <h3>Учительский (TP)</h3>
-                    <p>Бесплатный режим для классов: защита принтеров и Wi-Fi, блокировка USB/игр и таймер урока.</p>
+                    <p>
+                        Бесплатный режим для классов: защита принтеров и Wi-Fi, блокировка USB-накопителей
+                        и игровых лаунчеров, таймер урока, скрытие рабочего стола и режим «Не беспокоить»
+                        на время занятий.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <span class="profile-tag" style="color: #F59E0B;">HYBRID • BALANCE</span>
                     <h3>Гибридный (WGP)</h3>
-                    <p>Золотая середина для учёбы и игр без риска для рабочих служб и аккумулятора ноутбука.</p>
+                    <p>
+                        Золотая середина для учёбы и игр: аккуратные твики без риска для рабочих служб,
+                        бережное отношение к аккумулятору ноутбука и умное переключение профиля по расписанию.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <span class="profile-tag" style="color: var(--neon-green);">WORK • STABILITY</span>
                     <h3>Рабочий (WP)</h3>
-                    <p>Максимальная тишина, ускорение Проводника, очистка мусора и стабильность офисного софта.</p>
+                    <p>
+                        Максимальная тишина, ускорение Проводника, аккуратная очистка мусора, стабильность
+                        офисного софта и приоритет фоновых задач — всё, чтобы работать без сюрпризов.
+                    </p>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===== ПОМОЩЬ С ФИЛЬТРАМИ ===== -->
+        <section id="filter-help">
+            <h2 class="section-title">Работает даже в школе</h2>
+            <p class="section-sub">Сайт оптимизирован под строгие корпоративные и школьные фильтры (SkyDNS, Госфильтр и др.)</p>
+            <div class="filter-help">
+                <h3>🛡 Если вы в школьной сети и что-то не работает</h3>
+                <ol>
+                    <li><strong>Ключ не генерируется.</strong> Мы сделали генератор без зависимости от WebCrypto — работает даже в старых браузерах. Если кнопка «Генерация…» зависла — нажмите <em>«🎲 Новый ключ»</em> ещё раз.</li>
+                    <li><strong>Кнопка «Копировать» не сработала.</strong> Выделите ключ вручную и скопируйте через <em>Ctrl+C</em> — есть fallback через системный буфер.</li>
+                    <li><strong>.exe-файл не качается.</strong> Школьный фильтр часто блокирует исполняемые файлы. Скачайте дома или попросите администратора. Установщик также доступен в GitHub Releases.</li>
+                    <li><strong>Сайт открывается, но часть стилей не грузится.</strong> Никаких внешних CDN у нас нет — всё inline. Если видите «битый» дизайн, скорее всего фильтр режет inline-скрипты. Обратитесь к администратору.</li>
+                </ol>
             </div>
         </section>
     </div>
@@ -570,18 +849,20 @@
         Z3VyrqoX PC Optimizer © 2026 • Разработано с заботой о производительности и эстетике
     </footer>
 
-    <!-- МОДАЛЬНОЕ ОКНО: СКАЧИВАНИЕ + ГЕНЕРАТОР БЕСПЛАТНЫХ КЛЮЧЕЙ -->
+    <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
     <div class="modal-backdrop" id="downloadModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeDownloadModal()">✕</button>
-            <h2 style="font-size: 22px; margin-bottom: 6px;">⬇ Скачать Z3VyrqoX PC Optimizer</h2>
-            <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 12px;">
-                Пароль для распаковки установщика: <strong style="color: var(--neon-green); font-family: Consolas;">Z3VyrqoX2026</strong>
-            </p>
-            
+            <h2 style="font-size: 22px; margin-bottom: 10px;">⬇ Скачать Z3VyrqoX PC Optimizer</h2>
+
+            <div class="pw-line">
+                <span>Пароль для распаковки установщика:</span>
+                <strong id="pwValue" class="pw-hidden">•••••••••••••</strong>
+                <button class="btn-copy" style="padding: 5px 12px; font-size: 12px;" id="pwToggleBtn" onclick="togglePassword()">👁 Показать</button>
+            </div>
+
             <p style="font-size: 14px; margin-bottom: 10px; color: var(--text-sub);">Выберите тип бесплатного ключа активации и скопируйте его перед запуском:</p>
-            
-            <!-- Вкладки выбора роли -->
+
             <div class="role-tabs">
                 <button class="role-tab active" id="tabUser" onclick="selectKeyRole('User')">
                     <strong>👤 Пользовательский</strong><br>
@@ -592,34 +873,125 @@
                     <span style="font-size: 11px; color: var(--text-sub);">Бесплатно • Для школ и ВУЗов</span>
                 </button>
             </div>
-            
-            <!-- Поле с ключом -->
+
             <div class="key-box">
                 <div class="key-code" id="generatedKeyText">Генерация...</div>
                 <button class="btn-copy" id="copyKeyBtn" onclick="copyGeneratedKey()">📋 Копировать</button>
             </div>
-            
-            <!-- Кнопки действий -->
+
             <div style="display: flex; gap: 10px; margin-top: 16px;">
                 <button class="btn-copy" style="flex: 1; padding: 12px;" onclick="regenerateKey()">🎲 Новый ключ</button>
-                <a href="Z3VyrqoX_Setup.exe" download="Z3VyrqoX_Setup.exe" class="btn-primary" style="text-decoration: none; text-align: center; flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 14px;">
+                <a href="Z3VyrqoX_Setup.exe" download="Z3VyrqoX_Setup.exe" class="btn-primary" style="text-align: center; flex: 1; padding: 12px; font-size: 14px;">
                     ⬇ Скачать EXE
                 </a>
             </div>
-            
-            <!-- Ссылка на сертификат -->
+
             <div style="margin-top: 16px; text-align: center;">
                 <a href="Z3VyrqoX_Cert.cer" download="Z3VyrqoX_Cert.cer" class="btn-copy" style="display: inline-block; font-size: 12px; text-decoration: none;">
                     🛡 Скачать сертификат (Z3VyrqoX_Cert.cer)
                 </a>
             </div>
+
+            <p style="font-size: 11.5px; color: var(--text-sub); margin-top: 16px; text-align: center; line-height: 1.5;">
+                ⚠ Если .exe не скачивается — школьный фильтр блокирует исполняемые файлы.
+                Скачайте дома или через GitHub Releases.
+            </p>
         </div>
     </div>
 
-    <!-- ЕДИНЫЙ И ПРАВИЛЬНЫЙ СКРИПТ -->
+    <!-- ===== СКРИПТ ===== -->
     <script>
         let currentRole = 'User';
+        let pwVisible = false;
 
+        /* ===== SHA-256 на чистом JS — fallback, если WebCrypto недоступен ===== */
+        function sha256PureJs(ascii) {
+            function rightRotate(value, amount) {
+                return (value >>> amount) | (value << (32 - amount));
+            }
+            var mathPow = Math.pow;
+            var maxWord = mathPow(2, 32);
+            var lengthProperty = 'length';
+            var i, j;
+            var result = '';
+            var words = [];
+            var asciiBitLength = ascii[lengthProperty] * 8;
+            var hash = sha256PureJs.h = sha256PureJs.h || [];
+            var k = sha256PureJs.k = sha256PureJs.k || [];
+            var primeCounter = k[lengthProperty];
+            var isComposite = {};
+            for (var candidate = 2; primeCounter < 64; candidate++) {
+                if (!isComposite[candidate]) {
+                    for (i = 0; i < 313; i += candidate) {
+                        isComposite[i] = candidate;
+                    }
+                    hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+                    k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                }
+            }
+            ascii += '\x80';
+            while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+            for (i = 0; i < ascii[lengthProperty]; i++) {
+                j = ascii.charCodeAt(i);
+                if (j >> 8) return '';
+                words[i >> 2] |= j << ((3 - i) % 4) * 8;
+            }
+            words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+            words[words[lengthProperty]] = (asciiBitLength);
+            for (j = 0; j < words[lengthProperty];) {
+                var w = words.slice(j, j += 16);
+                var oldHash = hash;
+                hash = hash.slice(0, 8);
+                for (i = 0; i < 64; i++) {
+                    var w15 = w[i - 15], w2 = w[i - 2];
+                    var a = hash[0], e = hash[4];
+                    var temp1 = hash[7]
+                        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                        + ((e & hash[5]) ^ ((~e) & hash[6]))
+                        + k[i]
+                        + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                            ) | 0
+                        );
+                    var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                    hash = [(temp1 + temp2) | 0].concat(hash);
+                    hash[4] = (hash[4] + temp1) | 0;
+                }
+                for (i = 0; i < 8; i++) {
+                    hash[i] = (hash[i] + oldHash[i]) | 0;
+                }
+            }
+            for (i = 0; i < 8; i++) {
+                for (j = 3; j + 1; j--) {
+                    var b = (hash[i] >> (j * 8)) & 255;
+                    result += ((b < 16) ? 0 : '') + b.toString(16);
+                }
+            }
+            return result;
+        }
+
+        /* Универсальный SHA-256: сначала WebCrypto, при неудаче — pure JS */
+        async function sha256Hex(text) {
+            if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+                try {
+                    const data = new TextEncoder().encode(text);
+                    const hashBuf = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(hashBuf))
+                        .map(b => b.toString(16).padStart(2, '0'))
+                        .join('')
+                        .toUpperCase();
+                } catch (e) {
+                    /* падаем в fallback */
+                }
+            }
+            return sha256PureJs(text).toUpperCase();
+        }
+
+        /* ===== Dynamic Island ===== */
         function toggleWebIsland() {
             document.getElementById('webIsland').classList.toggle('open');
         }
@@ -633,6 +1005,7 @@
         setInterval(updateClock, 10000);
         updateClock();
 
+        /* ===== Генерация ключа ===== */
         function randomHex(len) {
             const chars = 'ABCDEF0123456789';
             let res = '';
@@ -642,22 +1015,13 @@
             return res;
         }
 
-        async function sha256Hex(text) {
-            const data = new TextEncoder().encode(text);
-            const hashBuf = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuf))
-                .map(b => b.toString(16).padStart(2, '0'))
-                .join('')
-                .toUpperCase();
-        }
-
         async function regenerateKey() {
             const roleCode = currentRole === 'Teacher' ? 'TCH' : 'USR';
             const nonce = randomHex(4);
             const fullHash = await sha256Hex(`${roleCode}-${nonce}-Z3VYRQOX_WEB_FREE_EDITION_2026`);
             const sig = fullHash.substring(0, 8);
             const code = `Z3WEB-${roleCode}-${nonce}-${sig}`;
-            
+
             document.getElementById('generatedKeyText').textContent = code;
             document.getElementById('copyKeyBtn').textContent = '📋 Копировать';
         }
@@ -669,6 +1033,47 @@
             regenerateKey();
         }
 
+        /* ===== Копирование с fallback для школьных фильтров ===== */
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (e) {
+                ok = false;
+            }
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        function copyGeneratedKey() {
+            const text = document.getElementById('generatedKeyText').textContent;
+            const btn = document.getElementById('copyKeyBtn');
+
+            const afterOk = () => { btn.textContent = '✅ Скопировано!'; };
+            const afterFail = () => {
+                btn.textContent = '⚠ Выдели вручную';
+                setTimeout(() => { btn.textContent = '📋 Копировать'; }, 2500);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(afterOk)
+                    .catch(() => {
+                        if (copyTextFallback(text)) afterOk(); else afterFail();
+                    });
+            } else {
+                if (copyTextFallback(text)) afterOk(); else afterFail();
+            }
+        }
+
+        /* ===== Модальное окно ===== */
         function openDownloadModal(role) {
             selectKeyRole(role);
             document.getElementById('downloadModal').classList.add('active');
@@ -678,11 +1083,20 @@
             document.getElementById('downloadModal').classList.remove('active');
         }
 
-        function copyGeneratedKey() {
-            const text = document.getElementById('generatedKeyText').textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                document.getElementById('copyKeyBtn').textContent = '✅ Скопировано!';
-            });
+        /* ===== Показать / скрыть пароль ===== */
+        function togglePassword() {
+            pwVisible = !pwVisible;
+            const el = document.getElementById('pwValue');
+            const btn = document.getElementById('pwToggleBtn');
+            if (pwVisible) {
+                el.textContent = 'Z3VyrqoX2026';
+                el.classList.remove('pw-hidden');
+                btn.textContent = '🙈 Скрыть';
+            } else {
+                el.textContent = '•••••••••••••';
+                el.classList.add('pw-hidden');
+                btn.textContent = '👁 Показать';
+            }
         }
     </script>
 </body>
